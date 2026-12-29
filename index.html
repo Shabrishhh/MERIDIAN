@@ -12,7 +12,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
+  // The dashboard this icon opens. To point it at another copy, change only this link.
   const DASHBOARD = "https://claude.ai/artifact/7Ym3f33XHgFmdzSTvLobKj";
+
+  // Opened from the home screen icon: go straight to the dashboard.
+  // Opened as a normal link: stay here, so the icon can be added.
   const fromIcon = new URLSearchParams(location.search).has("app") || navigator.standalone === true;
   if (fromIcon) {
     document.documentElement.classList.add("opening");
@@ -62,6 +66,7 @@
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   if (ios) {
     document.documentElement.classList.add("ios");
+    // iPhones can save the address as it is shown, so make it the one that opens the dashboard.
     if (!fromIcon) history.replaceState(null, "", "?app=1");
   } else if (/Android/.test(navigator.userAgent)) {
     document.documentElement.classList.add("droid");
